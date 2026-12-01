@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Programme Jérémie – RégisFit</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--ink:#14202e;--muted:#5a6878;--line:#d9e0e7;--accent:#1f5f8b;--tape:#f2b705;--tape-ink:#14202e;--ok:#1f7a4d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171f;--surface:#18222d;--ink:#eaf0f5;--muted:#9aa8b6;--line:#2a3846;--accent:#6bb3e0;--ok:#5fd09a}}
+:root[data-theme="dark"]{--bg:#10171f;--surface:#18222d;--ink:#eaf0f5;--muted:#9aa8b6;--line:#2a3846;--accent:#6bb3e0;--ok:#5fd09a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;line-height:1.1;margin:0}
+.hero{padding:28px 0 18px}
+.hero h1{font-size:44px;font-weight:700;letter-spacing:.01em}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.tape{display:inline-block;background:var(--tape);color:var(--tape-ink);font-weight:600;padding:3px 10px;border-radius:3px;font-size:14px;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.facts b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px}
+.facts span{font-size:13px;color:var(--muted)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);display:flex;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{flex:1;min-width:max-content;font:inherit;font-weight:600;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{display:none;padding-top:18px}
+section.on{display:block}
+h2{font-size:30px;margin-bottom:10px}
+h3{font-size:22px}
+.note{background:var(--surface);border-left:4px solid var(--tape);padding:10px 14px;border-radius:0 6px 6px 0;margin:0 0 16px;font-size:15px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary small{color:var(--muted);font-size:14px;font-weight:500}
+.ex{list-style:none;margin:0;padding:0 16px 12px}
+.ex li{border-top:1px solid var(--line);padding:10px 0}
+.ex label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ex input{width:22px;height:22px;margin-top:1px;accent-color:var(--ok);flex:none}
+.ex .n{flex:1}
+.ex .s{font-weight:600;white-space:nowrap}
+.ex input:checked+.n{color:var(--muted);text-decoration:line-through}
+.rules{padding-left:20px;margin:6px 0 0}
+.rules li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:30%;font-weight:600}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.macros div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 8px;text-align:center}
+.macros b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px}
+.macros span{font-size:12px;color:var(--muted)}
+.scroll{overflow-x:auto}
+.reset{margin-top:14px;font:inherit;background:none;border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:6px;cursor:pointer}
+footer{margin-top:28px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="tape">RégisFit</span>
+  <h1>Programme de Jérémie</h1>
+  <p>Perdre du gras, construire des abdos et des biceps. Premiers changements visibles entre 3 et 6 mois.</p>
+  <div class="facts">
+    <div><b>4</b><span>séances par semaine</span></div>
+    <div><b>≈ 2 300</b><span>kcal par jour</span></div>
+    <div><b>160 g</b><span>de protéines par jour</span></div>
+  </div>
+</header>
+
+<nav role="tablist" aria-label="Rubriques">
+  <button role="tab" data-tab="programme" aria-selected="true">Entraînement</button>
+  <button role="tab" data-tab="alimentation" aria-selected="false">Alimentation</button>
+  <button role="tab" data-tab="suivi" aria-selected="false">Suivi</button>
+</nav>
+
+<section id="programme" class="on">
+  <h2>Entraînement</h2>
+  <p class="note">Mardi, jeudi, vendredi, samedi. 60 à 70 minutes par séance, pas plus. Coche chaque exercice quand il est fait.</p>
+  <div id="sessions"></div>
+  <h3 style="margin:20px 0 6px">Règles à suivre</h3>
+  <ul class="rules">
+    <li>Repos de 1 min 30 à 2 min entre les séries. Garde 1 à 2 répétitions en réserve.</li>
+    <li>Semaines 1 et 2 : charges légères pour apprendre les mouvements. Si tu es trop fatigué, saute la séance du jeudi.</li>
+    <li>Ensuite, ajoute 1 à 2 kg ou 1 à 2 répétitions dès que toutes les séries sont propres.</li>
+    <li>Objectif de pas : monte de 1 000 par semaine jusqu’à 9 000-10 000 par jour.</li>
+    <li>Au bureau, lève-toi 3 minutes toutes les heures.</li>
+    <li>Dos : gainage et étirements de hanches 5 minutes par jour. Si la douleur augmente ou reste, vois un médecin ou un kiné.</li>
+  </ul>
+  <button class="reset" id="reset">Remettre les cases à zéro</button>
+</section>
+
+<section id="alimentation">
+  <h2>Alimentation</h2>
+  <div class="macros">
+    <div><b>2 300</b><span>kcal</span></div>
+    <div><b>160 g</b><span>protéines</span></div>
+    <div><b>250 g</b><span>glucides</span></div>
+    <div><b>65 g</b><span>lipides</span></div>
+  </div>
+  <p class="note">Eau : 2,5 à 3 litres par jour. Plus aucune boisson sucrée. Une source de protéines à chaque repas.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Matin</th><td>3 œufs, 1 panini ou 2 tranches de pain complet, 1 yaourt nature, 1 fruit</td></tr>
+    <tr><th>Midi</th><td>Garba allégé : attiéké 150 g cuit, thon ou poisson 150 g, tomate, oignon, peu d’huile. Ou tchiep avec une double part de poisson et moitié moins de riz.</td></tr>
+    <tr><th>Collation</th><td>1 yaourt grec ou 2 œufs durs, 1 poignée d’amandes ou d’arachides</td></tr>
+    <tr><th>Soir</th><td>Riz 150 g cuit, poulet ou poisson 150 à 200 g, légumes à volonté</td></tr>
+    <tr><th>Après l’entraînement</th><td>Yaourt grec + banane, ou riz + œufs</td></tr>
+  </table>
+  </div>
+  <h3 style="margin:20px 0 6px">Règles simples</h3>
+  <ul class="rules">
+    <li>Biscuits, chips et sodas : 1 fois par semaine maximum, puis supprime-les.</li>
+    <li>Un repas libre par semaine, le samedi soir.</li>
+    <li>Demande à tes parents d’ajouter du poisson, des œufs et des légumes aux repas.</li>
+    <li>Une whey est possible si tu n’atteins pas tes protéines.</li>
+  </ul>
+</section>
+
+<section id="suivi">
+  <h2>Suivi</h2>
+  <p class="note">Tous les 15 jours, le matin à jeun : mensurations et photos. Envoie-les à ton coach.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Pesée</th><td>1 fois par semaine, à jeun</td></tr>
+    <tr><th>Mensurations</th><td>Taille (nombril), hanches, poitrine, bras relâché, cuisse, mollet</td></tr>
+    <tr><th>Photos</th><td>Face, profil, dos, même lumière à chaque fois</td></tr>
+    <tr><th>Ajustement</th><td>Si le poids ne bouge pas pendant 3 semaines, on baisse de 150 kcal</td></tr>
+  </table>
+  </div>
+  <h3 style="margin:20px 0 6px">Ta priorité numéro 1</h3>
+  <p>Le sommeil. À 3-4 heures par nuit, ton corps récupère mal et stocke plus de gras. Vise 6 heures minimum dès le premier mois, en arrêtant la session de travail du soir plus tôt.</p>
+</section>
+
+<footer>Programme personnalisé par RégisFit.</footer>
+</div>
+
+<script>
+(function(){
+var S=[
+{t:"Mardi · Haut A",d:"Haut du corps",e:[["Développé couché haltères","3×10"],["Tirage vertical","3×10-12"],["Développé épaules haltères","3×10"],["Rowing poulie assise","3×12"],["Curl biceps","3×12"],["Extensions triceps poulie","3×12"]]},
+{t:"Jeudi · Bas A",d:"Jambes et gainage",e:[["Presse à cuisses","4×10-12"],["Soulevé de terre roumain léger","3×10"],["Fentes marchées","3×10/jambe"],["Leg curl","3×12"],["Mollets debout","3×15"],["Gainage","3×30-45 s"]]},
+{t:"Vendredi · Haut B",d:"Haut du corps",e:[["Pompes inclinées ou développé incliné haltères","3×10"],["Rowing haltère un bras","3×10/côté"],["Élévations latérales","3×15"],["Tractions assistées ou tirage prise serrée","3×8-10"],["Curl marteau","3×12"],["Face pull","3×15"]]},
+{t:"Samedi · Bas B + cardio",d:"Jambes et cardio léger",e:[["Squat goblet","4×10"],["Hip thrust","3×12"],["Presse à cuisses pied haut","3×12"],["Leg extension","3×12"],["Relevé de jambes","3×15"],["Marche rapide inclinée ou footing léger","20 min"]]}
+];
+var K="regisfit-jeremie",state={};
+try{state=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){state={}}
+function save(){try{localStorage.setItem(K,JSON.stringify(state))}catch(e){}}
+var box=document.getElementById("sessions");
+function build(){
+  box.innerHTML="";
+  S.forEach(function(s,i){
+    var det=document.createElement("details");if(i===0)det.open=true;
+    var sum=document.createElement("summary");
+    sum.innerHTML="<h3></h3><small></small>";
+    sum.querySelector("h3").textContent=s.t;sum.querySelector("small").textContent=s.d;
+    det.appendChild(sum);
+    var ul=document.createElement("ul");ul.className="ex";
+    s.e.forEach(function(x,j){
+      var id="s"+i+"e"+j,li=document.createElement("li");
+      var lb=document.createElement("label");
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state[id];
+      cb.addEventListener("change",function(){state[id]=cb.checked;save()});
+      var n=document.createElement("span");n.className="n";n.textContent=x[0];
+      var r=document.createElement("span");r.className="s";r.textContent=x[1];
+      lb.appendChild(cb);lb.appendChild(n);lb.appendChild(r);li.appendChild(lb);ul.appendChild(li);
+    });
+    det.appendChild(ul);box.appendChild(det);
+  });
+}
+build();
+document.getElementById("reset").addEventListener("click",function(){state={};save();build()});
+var tabs=[].slice.call(document.querySelectorAll("nav button")),secs=[].slice.call(document.querySelectorAll("section"));
+function show(name){
+  if(!document.getElementById(name))name="programme";
+  tabs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===name))});
+  secs.forEach(function(s){s.classList.toggle("on",s.id===name)});
+}
+tabs.forEach(function(b){b.addEventListener("click",function(){location.hash=b.dataset.tab;show(b.dataset.tab)})});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
+show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
